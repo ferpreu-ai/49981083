@@ -11,3 +11,7 @@
 - Corte de nivel confirmado por Fernando: Estratégico desde 3,5. La Guía de Dimensiones ("más de 4") quedó desactualizada en ese punto.
 - Agregados los 24 ítems por nombre, tomados del informe web real.
 - Pendiente: confirmar el corte de Reactivo (hoy "menos de 3", de la Guía).
+
+## v1.2 (2026-12-07)
+- Pedido por Fernando tras el consejo de decisión sobre el formato: el ángulo 11 queda marcado como eje de la propuesta. Lo que se ofrece es aliviar la soledad del productor al decidir sobre su gente; la medición es el método.
+- Alcance: solo posicionamiento. Formato (taller grupal o consultoría individual), precios y propuesta comercial siguen fuera de esta skill. La transcripción del consejo está en `active/council-transcript-2026-12-07-escala-humana-formato.md`.

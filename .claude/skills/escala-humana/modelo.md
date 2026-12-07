@@ -75,7 +75,7 @@ Diagnóstico (Escala Humana: dónde estás) · Prescripción (#estarbienconlagen
 8. Una empresa que funciona por inercia y esa inercia tiene un límite.
 9. Medir sin actuar vs. actuar sin medir.
 10. No hay una mejor práctica única: prácticas situadas.
-11. La soledad del productor al decidir sobre su gente y el aprendizaje en red.
+11. La soledad del productor al decidir sobre su gente y el aprendizaje en red. **Es el eje de la propuesta**: lo que Escala Humana ofrece es aliviar esa soledad. La medición es el método, no lo que se promociona. Usarlo como punto de partida de cualquier pieza que presente el programa.
 12. Seis semanas y quick wins: empezar por un rol o un incentivo.
 13. Cada combinación crítica (cinco ángulos, uno por combinación).
 14. Se mide cada hectárea y cada litro, pero la gente a ojo.

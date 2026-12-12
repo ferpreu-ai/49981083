@@ -5,6 +5,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 HOOK_DIR="$HOME/.claude/hooks"; HOOK="$HOOK_DIR/skillspector-guard.sh"
 SETTINGS="$HOME/.claude/settings.json"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+SKILLSPECTOR_REF="v2.13.9"   # version fija: cambiala a proposito, no dejes que se mueva sola
 
 echo "1/4 Dependencias"
 if ! command -v uv >/dev/null; then
@@ -17,7 +18,7 @@ if ! command -v jq >/dev/null; then
   else echo "Falta jq. Instala Homebrew (https://brew.sh) y corre: brew install jq"; exit 1; fi
 fi
 if ! command -v skillspector >/dev/null; then
-  uv tool install git+https://github.com/NVIDIA/skillspector.git || exit 1
+  uv tool install "git+https://github.com/NVIDIA/skillspector.git@$SKILLSPECTOR_REF" || exit 1
 fi
 skillspector --help >/dev/null 2>&1 && echo "  skillspector responde OK" || { echo "skillspector no responde"; exit 1; }
 

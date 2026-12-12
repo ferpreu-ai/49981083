@@ -4,14 +4,28 @@ const rangeFilterEl = document.getElementById("rangeFilter");
 const searchEl = document.getElementById("search");
 const summaryEl = document.getElementById("summary");
 
-const HOY = new Date("2026-08-22T00:00:00");
+// Fecha real de hoy, a medianoche (para comparar solo días).
+const HOY = new Date();
+HOY.setHours(0, 0, 0, 0);
+
+// Escapa texto antes de meterlo en innerHTML (evita inyección de HTML/JS).
+function esc(valor) {
+  return String(valor)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function parseFecha(fecha) {
   return new Date(`${fecha}T00:00:00`);
 }
 
 function formatFecha(fecha) {
-  return parseFecha(fecha).toLocaleDateString("es-AR", {
+  const d = parseFecha(fecha);
+  if (Number.isNaN(d.getTime())) return "Fecha inválida";
+  return d.toLocaleDateString("es-AR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -40,7 +54,11 @@ function aplicarFiltros() {
 
   return REGISTROS.filter((r) => {
     if (grupoSel !== "todos" && r.grupo !== grupoSel) return false;
-    if (rango && diasDesde(r.fecha) > rango) return false;
+    if (rango) {
+      const dias = diasDesde(r.fecha);
+      // Fechas inválidas o futuras no cuentan como "últimos N días".
+      if (Number.isNaN(dias) || dias < 0 || dias > rango) return false;
+    }
     if (texto && !r.participante.toLowerCase().includes(texto) && !r.estudio.toLowerCase().includes(texto)) {
       return false;
     }
@@ -86,7 +104,7 @@ function render() {
       section.innerHTML = `
         <div class="group-header">
           <div>
-            <span class="group-name">${grupo}</span>
+            <span class="group-name">${esc(grupo)}</span>
             <span class="badge">${registros.length}</span>
           </div>
           <div class="group-meta">Registro más reciente: ${ultimaFecha}</div>
@@ -105,8 +123,8 @@ function render() {
                 (r, i) => `
               <tr>
                 <td class="${i === 0 ? "fecha-reciente" : ""}">${formatFecha(r.fecha)}</td>
-                <td>${r.participante}</td>
-                <td>${r.estudio}</td>
+                <td>${esc(r.participante)}</td>
+                <td>${esc(r.estudio)}</td>
               </tr>`
               )
               .join("")}

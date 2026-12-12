@@ -92,7 +92,7 @@ N="$(printf '%s\n' "$REPOS" | wc -l | tr -d ' ')"
 
 # ---------- escaneo con limite de tiempo (sin comando timeout) ----------
 if ! command -v "$SCANNER" >/dev/null 2>&1; then
-  say "SkillSpector guard: $URL NO se reviso porque no encuentro el comando skillspector. Instalalo con: uv tool install git+https://github.com/NVIDIA/skillspector.git$EXTRA"
+  say "SkillSpector guard: $URL NO se reviso porque no encuentro el comando skillspector. Instalalo con: uv tool install git+https://github.com/NVIDIA/skillspector.git@v2.13.9$EXTRA"
   exit 0
 fi
 

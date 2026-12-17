@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Lema del modelo (Medir sin actuar es parálisis. Actuar sin medir es voluntarismo.), recordatorio de re-medir cada 6 semanas del método, acceso a la app de diagnóstico Escala Humana",
+  "asked": "",
+  "theme": false,
+  "build": "word",
+  "things": ["espiga de trigo", "surco de siembra", "regla de medir", "escalera de cinco peldaños", "radar de cuatro ejes", "cartel de tranquera"],
+  "ideas": [
+    {"name": "Escalera de cinco", "body": "cinco peldaños en verde, de menos a más alto, fondo crema; el lema arriba", "holds": "peldaños = escala 1 a 5, el recordatorio resalta el peldaño 3", "detail": "sin sombras ni textura", "own": false, "ground": "#F4F1E8, #1B2A1F, #2F5D3A, #C9962B", "type": "default", "rows": "no hay filas", "fit": 4, "calm": false},
+    {"name": "Surcos", "body": "cinco surcos horizontales de tierra con una espiga en el último; lema en el centro", "holds": "surcos = ciclo de medir, actuar, medir", "detail": "sin cielo", "own": false, "ground": "#3B2A1A, #F4F1E8, #C9962B, #7A5A2B", "type": "rounded", "rows": "no hay filas", "fit": 3, "calm": false},
+    {"name": "Cartel de tranquera", "body": "una tabla verde con el lema en letras claras y una franja dorada abajo con el recordatorio", "holds": "tabla = lema, franja = próximo paso: re-medir", "detail": "sin clavos ni vetas", "own": false, "ground": "#2F5D3A, #F4F1E8, #C9962B, #14271A", "type": "default", "rows": "no hay filas", "fit": 5, "calm": false},
+    {"name": "Hoja blanca", "body": "fondo blanco, lema en tinta oscura y un ícono verde de radar, línea fina verde abajo", "holds": "ícono = la app, texto = lema", "detail": "sin color extra", "own": false, "ground": "#FFFFFF, #14271A, #2F5D3A, #6B7466", "type": "default", "rows": "no hay filas", "fit": 4, "calm": true}
+  ]
+}

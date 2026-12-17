@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala Humana · Diagnóstico</title>
+<meta name="claude:search" content="App de autodiagnóstico de madurez en gestión de personas para pymes agropecuarias. Se puntúan 24 indicadores de 1 a 5 en cuatro dimensiones y la app muestra un radar, el nivel de cada dimensión, combinaciones críticas y los ítems a priorizar. Estilo cuestionario paso a paso, verde campo, pensado para celular.">
+<style>
+:root{
+  --bg:#f4f1e8; --card:#fffdf7; --ink:#1f2a1f; --mute:#6b7466; --line:#ddd7c6;
+  --g:#2f5d3a; --g2:#4f8a5b; --gold:#c9962b; --red:#b4452f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:640px;margin:0 auto;padding:16px 16px 96px;min-height:100vh}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--g);display:grid;place-items:center;color:#fff}
+.logo svg{width:22px;height:22px}
+.brand b{display:block;font-size:17px;line-height:1.1}
+.brand span{font-size:12.5px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{font-size:26px;line-height:1.15;margin:0 0 10px}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.lema{border-left:4px solid var(--gold);padding:4px 0 4px 12px;color:#4a3d1c;margin:14px 0}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;background:var(--g);color:#fff;font-weight:600;min-height:48px}
+.btn:disabled{background:#b9bfb3;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+label.name{display:block;font-size:14px;color:var(--mute);margin:14px 0 4px}
+input[type=text]{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input[type=text]:focus{outline:2px solid var(--g2);border-color:var(--g2)}
+.dimlist{display:grid;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.dimlist li{display:flex;gap:10px;align-items:center;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.prog{height:8px;background:#e6e1d0;border-radius:8px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;background:var(--g2);transition:width .3s}
+.progtxt{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin:12px 0 14px}
+.tab{flex:1;height:8px;border-radius:6px;background:#e0dac8;border:0;padding:0}
+.tab.done{background:var(--g2)} .tab.cur{background:var(--gold)}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item.first{border-top:0}
+.item .nm{font-weight:650;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.item .lv{font-weight:500;font-size:13px;color:var(--mute);text-align:right}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:46px;font-weight:700;font-size:17px;color:var(--ink)}
+.scale button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:10.5px;line-height:1.15;color:var(--mute);text-align:center;margin-top:8px}
+.crit{background:#f7f1de;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(244,241,232,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.bar .btn{flex:1}
+.bar .btn.back{flex:0 0 auto}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .n{font-size:48px;font-weight:800;line-height:1}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.pill.R{background:var(--red)} .pill.D{background:var(--gold)} .pill.E{background:var(--g)}
+.dimrow{padding:12px 0;border-top:1px solid var(--line)}
+.dimrow.first{border-top:0}
+.dimrow .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:650}
+.meter{height:10px;background:#e8e3d2;border-radius:8px;margin-top:8px;position:relative}
+.meter i{display:block;height:100%;border-radius:8px}
+.meter u{position:absolute;top:-3px;width:2px;height:16px;background:#555;text-decoration:none}
+.tick{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+.radar{width:100%;max-width:380px;display:block;margin:0 auto}
+ul.clean{margin:0;padding-left:20px} ul.clean li{margin-bottom:6px}
+.flag{border-left:4px solid var(--red);background:#fbeae5;border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.ok{border-left:4px solid var(--g2);background:#e7f0e6;border-radius:0 10px 10px 0;padding:10px 12px;font-size:15px}
+.prio{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prio.first{border-top:0}
+.prio b.s{width:34px;height:34px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;text-align:center;margin-top:8px}
+.steps div{background:#eee9d8;border-radius:8px;padding:8px 4px}
+textarea.copy{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-top:8px}
+.foot{font-size:12.5px;color:var(--mute);text-align:center;margin-top:18px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 13c0-3 2-5 6-5 0 4-2 6-6 6z"/><path d="M12 16c0-2.5-1.8-4.2-5-4.2 0 3.3 1.8 5 5 5z"/></svg></div>
+    <div class="brand"><b>Escala Humana</b><span>Diagnóstico de gestión de personas</span></div>
+  </header>
+  <main id="view"></main>
+  <p class="foot">Escala Humana: una traducción aplicada al agro.<br>Lo que la teoría explica, Escala Humana lo vuelve visible, medible y accionable.</p>
+</div>
+<nav class="bar hide" id="bar"><div class="in" id="barin"></div></nav>
+
+<script>
+(function(){
+"use strict";
+
+var COLS=["#2f5d3a","#8a5a2b","#2d6a8a","#a8552f"];
+var DIMS=[
+ {nombre:"Estructura y Resultados",corto:"Estructura",items:["Rol de RRHH","Decisiones","Roles claros","Indicadores","Evaluación","Productividad"],
+  nota:"Ojo con el sesgo del dueño: pedí evidencia. ¿Existe el organigrama? ¿Está escrito?"},
+ {nombre:"Gestión de Procesos",corto:"Procesos",items:["Atracción","Incorporación","Procesos clave","Coordinación","Conocimiento","Monitoreo"],
+  nota:"\"Tener procesos\" no es \"seguirlos\". Puntuá lo que pasa en la práctica."},
+ {nombre:"Desarrollo del Equipo",corto:"Equipo",items:["Capacitación","Ambiente","Liderazgo","Competencias","Delegación","Comunicación"],
+  nota:"Un puntaje bajo no es negligencia: puede ser falta de herramientas, carga operativa o que nadie le mostró cómo."},
+ {nombre:"Proyección, Incentivos y Cultura",corto:"Proyección",items:["Retención","Incentivos","Reconocimiento","Cultura","Vida-trabajo","Estrategia"],
+  nota:"Valores en la cartelera no son valores vividos. Puntuá lo que se ve en el día a día."}
+];
+var NIV_CORTO=["Inexistente","Incipiente","Básico","Avanzado","Optimizado"];
+
+// Cortes confirmados: Estratégico desde 3,5 · Definido de 3 a <3,5 · Reactivo <3
+function nivel(x){ return x>=3.5?{k:"E",t:"Estratégico"}:(x>=3?{k:"D",t:"Definido"}:{k:"R",t:"Reactivo"}); }
+var ALTA=3.5, BAJA=3;
+
+var COMBOS=[
+ {t:"Organizada pero sin poder retener",d:"Estructura alta con Proyección, Incentivos y Cultura baja.",f:function(s){return s[0]>=ALTA&&s[3]<BAJA}},
+ {t:"Doble fragilidad: depende de personas clave",d:"Procesos bajo y Desarrollo del Equipo bajo.",f:function(s){return s[1]<BAJA&&s[2]<BAJA}},
+ {t:"Vivero de talento para otros",d:"Desarrolla gente y no la retiene: Desarrollo alto con Proyección baja.",f:function(s){return s[2]>=ALTA&&s[3]<BAJA}},
+ {t:"Bastante funcional, pero sin intención",d:"Las cuatro dimensiones entre 2 y 3: todo funciona, nada se diseñó.",f:function(s){return s.every(function(x){return x>=2&&x<=3})}},
+ {t:"Cultura fuerte sin estructura",d:"Proyección alta con Estructura baja: el carisma del líder sostiene todo.",f:function(s){return s[3]>=ALTA&&s[0]<BAJA}}
+];
+
+var KEY="escala-humana-v1";
+var S={step:0,nombre:"",resp:{}};
+function load(){
+  try{var j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&typeof j==="object"){S.step=j.step|0;S.nombre=j.nombre||"";S.resp=j.resp||{};}}catch(e){}
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot){window.claude.hot.snapshot(function(){return JSON.parse(JSON.stringify(S));});}}catch(e){}
+}
+function reset(){S={step:0,nombre:"",resp:{}};save();render();window.scrollTo(0,0);}
+
+function ik(d,i){return d+"_"+i;}
+function dimDone(di){return DIMS[di].items.every(function(_,i){return S.resp[ik(di,i)]>0;});}
+function dimCount(di){return DIMS[di].items.filter(function(_,i){return S.resp[ik(di,i)]>0;}).length;}
+function dimScore(di){var t=0;DIMS[di].items.forEach(function(_,i){t+=S.resp[ik(di,i)]||0;});return t/6;}
+function allDone(){return [0,1,2,3].every(dimDone);}
+function totalAnswered(){return [0,1,2,3].reduce(function(a,d){return a+dimCount(d);},0);}
+function f(x){return x.toFixed(2).replace(".",",");}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function go(n){S.step=n;save();render();window.scrollTo(0,0);}
+
+var view=document.getElementById("view"),bar=document.getElementById("bar"),barin=document.getElementById("barin");
+
+function tabs(){
+  var h='<div class="tabs">';
+  for(var i=0;i<4;i++){h+='<button class="tab'+(dimDone(i)?' done':'')+(S.step===i+1?' cur':'')+'" data-go="'+(i+1)+'" aria-label="Dimensión '+(i+1)+'"></button>';}
+  return h+'</div>';
+}
+
+function vIntro(){
+  var h='<div class="card"><h1>¿Cómo se gestiona la gente en tu empresa?</h1>'+
+   '<p>Es un diagnóstico de madurez en gestión de personas para pymes agropecuarias. Mide, ayuda a mejorar y vuelve a medir.</p><ul class="dimlist">';
+  DIMS.forEach(function(d,i){h+='<li><span class="dot" style="background:'+COLS[i]+'"></span><span><b>'+(i+1)+'.</b> '+d.nombre+'</span></li>';});
+  h+='</ul><p class="mute" style="margin-top:12px">24 indicadores, 6 por dimensión, puntuados de 1 a 5. Te lleva unos 10 minutos.</p>'+
+   '<div class="lema">Para puntuar, pensá cómo funciona esto el 80% del tiempo, en temporada normal. Si dudás entre dos puntajes, el más bajo es más honesto.</div>'+
+   '<p class="mute"><b>No es un examen:</b> es honestidad antes que puntaje. En pymes agro, 2 a 3 en casi todo es lo normal.</p>'+
+   '<label class="name" for="nombre">Nombre de la empresa o del diagnóstico (opcional)</label>'+
+   '<input type="text" id="nombre" placeholder="Ej.: Campo Norte" value="'+esc(S.nombre)+'" autocomplete="off"></div>';
+  if(totalAnswered()>0){h+='<p class="mute">Tenés un diagnóstico en curso ('+totalAnswered()+' de 24 ítems respondidos). Se guarda en este dispositivo.</p>';}
+  view.innerHTML=h;
+  var inp=document.getElementById("nombre");
+  inp.addEventListener("input",function(){S.nombre=inp.value;save();});
+  setBar([{t:totalAnswered()>0?"Continuar":"Empezar",c:"btn",go:function(){
+     var s=1;for(var i=0;i<4;i++){if(!dimDone(i)){s=i+1;break;}} if(allDone())s=5; go(s);}}]);
+}
+
+function vDim(di){
+  var d=DIMS[di],n=totalAnswered();
+  var h='<div class="progtxt"><span>'+n+' de 24 ítems</span><span>'+Math.round(n/24*100)+'%</span></div><div class="prog"><i style="width:'+(n/24*100)+'%"></i></div>'+tabs()+
+    '<div class="card"><h3 style="color:'+COLS[di]+'">Dimensión '+(di+1)+' de 4</h3><h2>'+d.nombre+'</h2>'+
+    '<p class="mute">Puntuá cómo funciona hoy, el 80% del tiempo.</p>';
+  d.items.forEach(function(nm,i){
+    var v=S.resp[ik(di,i)]||0;
+    h+='<div class="item'+(i===0?' first':'')+'"><div class="nm"><span>'+(i+1)+'. '+nm+'</span><span class="lv">'+(v?NIV_CORTO[v-1]:'Sin responder')+'</span></div><div class="scale" role="group" aria-label="'+nm+'">';
+    for(var k=1;k<=5;k++){h+='<button data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(v===k)+'">'+k+'</button>';}
+    h+='</div></div>';
+  });
+  h+='<div class="legend"><span>Inexistente</span><span>Incipiente</span><span>Básico</span><span>Avanzado</span><span>Optimizado</span></div>'+
+     '<div class="crit">'+d.nota+'</div></div>';
+  view.innerHTML=h;
+  view.querySelectorAll(".scale button").forEach(function(b){
+    b.addEventListener("click",function(){
+      S.resp[ik(di,+b.dataset.i)]=+b.dataset.v;save();
+      var y=window.scrollY;render();window.scrollTo(0,y);
+    });
+  });
+  var done=dimDone(di),last=di===3;
+  setBar([
+    {t:"‹ Atrás",c:"btn ghost back",go:function(){go(di);}},
+    {t:done?(last?"Ver resultado":"Siguiente ›"):("Faltan "+(6-dimCount(di))),c:"btn",dis:!done,go:function(){go(last?5:di+2);}}
+  ]);
+}
+
+function radar(sc){
+  var C=150,R=104,ax=[[0,-1],[1,0],[0,1],[-1,0]];
+  function pt(i,v){var r=R*v/5;return [C+ax[i][0]*r,C+ax[i][1]*r];}
+  function poly(v){return [0,1,2,3].map(function(i){return pt(i,typeof v==="number"?v:v[i]).join(",");}).join(" ");}
+  var s='<svg class="radar" viewBox="0 0 300 300" role="img" aria-label="Radar de las cuatro dimensiones">';
+  for(var g=1;g<=5;g++){s+='<polygon points="'+poly(g)+'" fill="'+(g===5?'#fffdf7':'none')+'" stroke="#d9d2bd"/>';}
+  s+='<polygon points="'+poly(3.5)+'" fill="none" stroke="#c9962b" stroke-width="1.4" stroke-dasharray="4 3"/>';
+  [0,1,2,3].forEach(function(i){var e=pt(i,5);s+='<line x1="'+C+'" y1="'+C+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#d9d2bd"/>';});
+  s+='<polygon points="'+poly(sc)+'" fill="rgba(79,138,91,.35)" stroke="#2f5d3a" stroke-width="2.5" stroke-linejoin="round"/>';
+  sc.forEach(function(v,i){var p=pt(i,v);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+COLS[i]+'"/>';});
+  var lab=[[150,14,"middle"],[292,154,"end"],[150,294,"middle"],[8,154,"start"]];
+  lab.forEach(function(l,i){s+='<text x="'+l[0]+'" y="'+l[1]+'" text-anchor="'+l[2]+'" font-size="12" font-weight="700" fill="#1f2a1f">'+DIMS[i].corto+' '+f(sc[i])+'</text>';});
+  return s+'</svg>';
+}
+
+function vResultado(){
+  if(!allDone()){S.step=1;save();return render();}
+  var sc=[0,1,2,3].map(dimScore);
+  var gen=sc.reduce(function(a,b){return a+b;},0)/4;
+  var ng=nivel(gen);
+  var imax=sc.indexOf(Math.max.apply(null,sc)),imin=sc.indexOf(Math.min.apply(null,sc));
+  var gap=sc[imax]-sc[imin];
+  var h='<div class="card"><h3>Resultado'+(S.nombre?' · '+esc(S.nombre):'')+'</h3>'+
+   '<div class="big"><span class="n">'+f(gen)+'</span><span class="pill '+ng.k+'">'+ng.t+'</span></div>'+
+   '<p class="mute" style="margin-top:8px">Madurez general: promedio de las cuatro dimensiones. Estratégico desde 3,5 · Definido de 3 a menos de 3,5 · Reactivo menos de 3.</p>'+
+   radar(sc)+'<p class="mute" style="text-align:center;margin-top:4px">La línea punteada marca el umbral Estratégico (3,5).</p></div>';
+
+  h+='<div class="card"><h3>Por dimensión</h3>';
+  sc.forEach(function(v,i){
+    var n=nivel(v);
+    h+='<div class="dimrow'+(i===0?' first':'')+'"><div class="h"><span>'+(i+1)+'. '+DIMS[i].nombre+'</span><span><b>'+f(v)+'</b> <span class="pill '+n.k+'">'+n.t+'</span></span></div>'+
+       '<div class="meter"><i style="width:'+((v-1)/4*100)+'%;background:'+COLS[i]+'"></i><u style="left:62.5%"></u></div>'+
+       '<div class="tick"><span>1</span><span>3,5</span><span>5</span></div></div>';
+  });
+  h+='</div>';
+
+  var hits=COMBOS.filter(function(c){return c.f(sc);});
+  h+='<div class="card"><h3>Lo que dicen los desbalances</h3>'+
+     '<p>Más fuerte: <b>'+DIMS[imax].nombre+'</b> ('+f(sc[imax])+'). Más rezagada: <b>'+DIMS[imin].nombre+'</b> ('+f(sc[imin])+'). Diferencia entre ambas: '+f(gap)+' puntos.</p>';
+  if(hits.length){hits.forEach(function(c){h+='<div class="flag"><b>'+c.t+'</b><br>'+c.d+'</div>';});}
+  else{h+='<div class="ok">No aparece ninguna de las cinco combinaciones críticas del modelo. Igual mirá los ítems prioritarios.</div>';}
+  h+='<p class="mute" style="margin-top:10px">Los desbalances dicen más que el puntaje. En esta app, "alta" es 3,5 o más y "baja" es menos de 3, a partir de los cortes de nivel.</p></div>';
+
+  var all=[];
+  DIMS.forEach(function(d,di){d.items.forEach(function(nm,i){all.push({dim:di,nm:nm,v:S.resp[ik(di,i)],o:di*6+i});});});
+  all.sort(function(a,b){return a.v-b.v||a.o-b.o;});
+  var top=all.slice(0,3);
+  h+='<div class="card"><h3>Por dónde empezar</h3><p class="mute">Los tres ítems con puntaje más bajo. Elegí uno y empezá por ahí: un rol claro o un incentivo suele ser un buen quick win.</p>';
+  top.forEach(function(x,i){h+='<div class="prio'+(i===0?' first':'')+'"><b class="s">'+x.v+'</b><div><b>'+x.nm+'</b><br><span class="mute">'+DIMS[x.dim].nombre+' · '+NIV_CORTO[x.v-1]+'</span></div></div>';});
+  h+='<p class="mute" style="margin-top:10px">Medir sin actuar es parálisis. Actuar sin medir es voluntarismo.</p></div>';
+
+  h+='<div class="card"><h3>Antes de sacar conclusiones</h3><ul class="clean">'+
+   '<li>El dueño puede sobrevalorar el orden o la cultura. Pedí evidencia: ¿existe?, ¿está escrito?</li>'+
+   '<li>En una empresa de menos de 10 personas, un 2 en estructura puede ser adecuado.</li>'+
+   '<li>"Tener procesos" no es "seguirlos".</li>'+
+   '<li>Un puntaje bajo no es negligencia: puede ser falta de herramientas, carga operativa o que nadie le mostró cómo.</li></ul></div>';
+
+  h+='<div class="card"><h3>Referencia</h3><p>Del piloto en la red CREA (11 empresas): madurez general "En Desarrollo", entre 2,76 y 3,13. La dimensión más rezagada fue Personas y Capacidades Internas, con 2,76.</p>'+
+   '<p class="mute">Es una referencia del piloto, no un promedio contra el cual compararte.</p></div>';
+
+  h+='<div class="card"><h3>Y después</h3><p>El método completo toma 6 semanas:</p><div class="steps"><div><b>A</b><br>Medición y diagnóstico</div><div><b>B</b><br>Prescripción</div><div><b>C</b><br>Implementación en red</div><div><b>D</b><br>Re-medición</div></div>'+
+   '<p class="mute" style="margin-top:10px">Escala Humana te dice dónde estás. #Estarbienconlagente te muestra cómo mejorar.</p></div>';
+
+  h+='<div class="card"><h3>Guardar o compartir</h3><div class="row"><button class="btn ghost" id="cp">Copiar resumen</button><button class="btn ghost" id="rs">Empezar de nuevo</button></div><div id="cpout"></div></div>';
+  view.innerHTML=h;
+
+  var txt=resumen(sc,gen,ng,hits,top);
+  document.getElementById("cp").addEventListener("click",function(){
+    var out=document.getElementById("cpout");
+    function fallback(){out.innerHTML='<textarea class="copy" readonly></textarea><p class="mute">Seleccioná el texto y copialo.</p>';var t=out.querySelector("textarea");t.value=txt;t.focus();t.select();}
+    try{navigator.clipboard.writeText(txt).then(function(){out.innerHTML='<p class="mute" style="margin-top:8px">Resumen copiado.</p>';},fallback);}catch(e){fallback();}
+  });
+  document.getElementById("rs").addEventListener("click",function(){
+    var o=document.getElementById("cpout");
+    o.innerHTML='<div class="flag" style="margin-top:10px">Se borran todas las respuestas.<div class="row" style="margin-top:8px"><button class="btn" id="si">Sí, borrar</button><button class="btn ghost" id="no">Cancelar</button></div></div>';
+    document.getElementById("si").addEventListener("click",reset);
+    document.getElementById("no").addEventListener("click",function(){o.innerHTML="";});
+  });
+  setBar([{t:"‹ Revisar respuestas",c:"btn ghost",go:function(){go(1);}}]);
+}
+
+function resumen(sc,gen,ng,hits,top){
+  var L=["ESCALA HUMANA · Diagnóstico"+(S.nombre?" · "+S.nombre:""),"Madurez general: "+f(gen)+" ("+ng.t+")",""];
+  sc.forEach(function(v,i){L.push((i+1)+". "+DIMS[i].nombre+": "+f(v)+" ("+nivel(v).t+")");});
+  L.push("");
+  if(hits.length){L.push("Combinaciones críticas:");hits.forEach(function(c){L.push("- "+c.t);});L.push("");}
+  L.push("Ítems a priorizar:");
+  top.forEach(function(x){L.push("- "+x.nm+" ("+DIMS[x.dim].nombre+"): "+x.v);});
+  L.push("","Detalle:");
+  DIMS.forEach(function(d,di){L.push(d.nombre+": "+d.items.map(function(nm,i){return nm+" "+S.resp[ik(di,i)];}).join(" · "));});
+  return L.join("\n");
+}
+
+function setBar(btns){
+  bar.classList.remove("hide");barin.innerHTML="";
+  btns.forEach(function(b){
+    var el=document.createElement("button");
+    el.className=b.c;el.textContent=b.t;el.disabled=!!b.dis;
+    el.addEventListener("click",b.go);barin.appendChild(el);
+  });
+}
+
+function render(){
+  if(S.step===0)vIntro();
+  else if(S.step>=1&&S.step<=4)vDim(S.step-1);
+  else vResultado();
+  view.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.go);});});
+}
+
+load();
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready){hot.ready(function(d){if(d&&d.resp&&Object.keys(d.resp).length){S=d;}render();});}
+else{render();}
+})();
+</script>
+</body>
+</html>
